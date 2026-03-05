@@ -1,47 +1,45 @@
 package entregas.vaqueroInigo.ListaBasica;
 
 public class Ejemplo {
+
     public static void main(String[] args) {
+        List listaDeSobrinos = new List();
 
-        List nephews = new List();
+        mostrarFila(listaDeSobrinos);
+        System.out.println("¿Está vacía? " + listaDeSobrinos.isEmpty());
 
-        viewLine(nephews);
-        System.out.println("¿Está vacía? " + nephews.isEmpty());
+        listaDeSobrinos.insertEnd("Juanito");
+        listaDeSobrinos.insertEnd("Pepito");
+        listaDeSobrinos.insertEnd("Anita");
 
-        nephews.insertEnd("Juanito");
-        nephews.insertEnd("Pepito");
-        nephews.insertEnd("Anita");
+        System.out.println("¿Está vacía? " + listaDeSobrinos.isEmpty());
 
-        System.out.println("¿Está vacía? " + nephews.isEmpty());
+        mostrarFila(listaDeSobrinos);
 
-        viewLine(nephews);
+        listaDeSobrinos.insertEnd("Luisito");
 
-        nephews.insertEnd("Luisito");
+        System.out.println("Tamaño: " + listaDeSobrinos.size());
 
-        System.out.println("Tamaño: " + nephews.size());
+        listaDeSobrinos.deleteEnd();
+        System.out.println("Tamaño: " + listaDeSobrinos.size());
 
-        nephews.deleteEnd();
-        System.out.println("Tamaño: " + nephews.size());
+        mostrarFila(listaDeSobrinos);
 
-        viewLine(nephews);
-
-        Node found = nephews.search("Pepito");
-        if (found != null) {
-            System.out.println("Se encontró: " + found.getValue());
+        Node encontrado = listaDeSobrinos.search("Pepito");
+        if (encontrado != null) {
+            System.out.println("Se encontró: " + encontrado.getValue());
         } else {
             System.out.println("No se encontró el valor");
         }
     }
 
-    static void viewLine(List filaDeSobrinos) {
-        
-        String[] larray = filaDeSobrinos.listAll();
+    static void mostrarFila(List filaDeSobrinos) {
+        String[] sobrinos = filaDeSobrinos.listAll();
+
         System.out.println("LA FILA" + "-".repeat(18));
-        for (String sobrino : larray) {
+        for (String sobrino : sobrinos) {
             System.out.println(sobrino);
         }
         System.out.println("-".repeat(25));
     }
 }
-
-
