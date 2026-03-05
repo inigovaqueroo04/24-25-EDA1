@@ -25,7 +25,6 @@ public class Ejemplo {
 
         viewLine(nephews);
 
-        // Ejemplo de uso del método search
         Node found = nephews.search("Pepito");
         if (found != null) {
             System.out.println("Se encontró: " + found.getValue());
